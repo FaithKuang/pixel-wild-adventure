@@ -1,7 +1,7 @@
 {
-  "name": "像素荒野冒险",
-  "short_name": "像素荒野",
-  "description": "一款原创像素风开放冒险小游戏。",
+  "name": "像素荒野战斗",
+  "short_name": "荒野战斗",
+  "description": "一款原创 16-bit 俯视战斗 Demo。",
   "start_url": ".",
   "display": "fullscreen",
   "orientation": "landscape",

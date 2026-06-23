@@ -1,53 +1,38 @@
-export type QuestId = 'sword' | 'camp' | 'bow' | 'cave' | 'glider';
+export type GearId = 'sword' | 'shield' | 'bow' | 'cloak';
 
-export type Inventory = {
-  sword: boolean;
-  bow: boolean;
-  shield: boolean;
-  glider: boolean;
-};
+export type Inventory = Record<GearId, boolean>;
 
 export type SaveData = {
-  version: 1;
-  x: number;
-  y: number;
+  version: 2;
   hearts: number;
   maxHearts: number;
   stamina: number;
   maxStamina: number;
   rupees: number;
+  shards: number;
+  bestCombo: number;
+  highestWave: number;
   inventory: Inventory;
-  quests: Record<QuestId, boolean>;
-  collected: string[];
-  defeated: string[];
 };
 
-export const SAVE_KEY = 'pixel-wild-adventure-save-v1';
+export const SAVE_KEY = 'pixel-wild-adventure-save-v2';
 
 export const defaultSave = (): SaveData => ({
-  version: 1,
-  x: 290,
-  y: 430,
-  hearts: 3,
-  maxHearts: 3,
-  stamina: 80,
-  maxStamina: 80,
+  version: 2,
+  hearts: 5,
+  maxHearts: 5,
+  stamina: 100,
+  maxStamina: 100,
   rupees: 0,
+  shards: 0,
+  bestCombo: 0,
+  highestWave: 1,
   inventory: {
-    sword: false,
-    bow: false,
+    sword: true,
     shield: false,
-    glider: false,
-  },
-  quests: {
-    sword: false,
-    camp: false,
     bow: false,
-    cave: false,
-    glider: false,
+    cloak: false,
   },
-  collected: [],
-  defeated: [],
 });
 
 export const loadSave = (): SaveData => {
@@ -60,7 +45,7 @@ export const loadSave = (): SaveData => {
     }
 
     const parsed = JSON.parse(raw) as Partial<SaveData>;
-    if (parsed.version !== 1) {
+    if (parsed.version !== 2) {
       return fallback;
     }
 
@@ -68,9 +53,6 @@ export const loadSave = (): SaveData => {
       ...fallback,
       ...parsed,
       inventory: { ...fallback.inventory, ...parsed.inventory },
-      quests: { ...fallback.quests, ...parsed.quests },
-      collected: Array.isArray(parsed.collected) ? parsed.collected : [],
-      defeated: Array.isArray(parsed.defeated) ? parsed.defeated : [],
     };
   } catch {
     return fallback;

@@ -2,6 +2,9 @@ import Phaser from 'phaser';
 import './style.css';
 import { AdventureScene } from './game/AdventureScene';
 
+const GAME_WIDTH = 852;
+const GAME_HEIGHT = 393;
+
 const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'app',
@@ -11,8 +14,8 @@ const game = new Phaser.Game({
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
-    width: 960,
-    height: 540,
+    width: GAME_WIDTH,
+    height: GAME_HEIGHT,
   },
   physics: {
     default: 'arcade',

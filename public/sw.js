@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pixel-wild-adventure-v1';
+const CACHE_NAME = 'pixel-wild-adventure-v2';
 const ASSETS = [
   './',
   './index.html',

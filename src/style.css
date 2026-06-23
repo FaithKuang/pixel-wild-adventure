@@ -1,6 +1,10 @@
 :root {
   color: #fff7d5;
   background: #0b1411;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
   font-family:
     "Microsoft YaHei",
     "PingFang SC",
@@ -31,6 +35,8 @@ body,
 
 body {
   background: #0b1411;
+  width: 100dvw;
+  height: 100dvh;
 }
 
 canvas {
