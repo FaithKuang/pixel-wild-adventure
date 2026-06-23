@@ -15,6 +15,7 @@ export type SaveData = {
   maxHearts: number;
   stamina: number;
   maxStamina: number;
+  rupees: number;
   inventory: Inventory;
   quests: Record<QuestId, boolean>;
   collected: string[];
@@ -31,6 +32,7 @@ export const defaultSave = (): SaveData => ({
   maxHearts: 3,
   stamina: 80,
   maxStamina: 80,
+  rupees: 0,
   inventory: {
     sword: false,
     bow: false,

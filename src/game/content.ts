@@ -1,6 +1,7 @@
 import type { QuestId } from './save';
 
-export type CollectibleKind = 'sword' | 'shield' | 'bow' | 'heart' | 'stamina' | 'glider';
+export type CollectibleKind = 'sword' | 'shield' | 'bow' | 'heart' | 'stamina' | 'glider' | 'rupee';
+export type Rarity = 'common' | 'rare' | 'epic';
 
 export type CollectibleConfig = {
   id: string;
@@ -8,6 +9,9 @@ export type CollectibleConfig = {
   x: number;
   y: number;
   label: string;
+  description: string;
+  rarity: Rarity;
+  value?: number;
 };
 
 export type EnemyConfig = {
@@ -15,6 +19,8 @@ export type EnemyConfig = {
   x: number;
   y: number;
   kind: 'slime' | 'boar' | 'sentinel';
+  name: string;
+  reward: number;
 };
 
 export type NpcConfig = {
@@ -29,30 +35,78 @@ export const WORLD_WIDTH = 2400;
 export const WORLD_HEIGHT = 1600;
 
 export const QUESTS: Array<{ id: QuestId; label: string }> = [
-  { id: 'sword', label: '找到村口旧剑' },
-  { id: 'camp', label: '清理草坡怪物营地' },
-  { id: 'bow', label: '在松林找到弓' },
-  { id: 'cave', label: '探入回声洞窟' },
-  { id: 'glider', label: '取得滑翔翼' },
+  { id: 'sword', label: '拔出晨星短剑' },
+  { id: 'camp', label: '清理猪面营地' },
+  { id: 'bow', label: '取得森纹游侠弓' },
+  { id: 'cave', label: '踏入古风遗迹' },
+  { id: 'glider', label: '唤醒风行布翼' },
 ];
 
 export const COLLECTIBLES: CollectibleConfig[] = [
-  { id: 'old-sword', kind: 'sword', x: 450, y: 430, label: '旧剑' },
-  { id: 'wood-shield', kind: 'shield', x: 620, y: 520, label: '木盾' },
-  { id: 'pine-bow', kind: 'bow', x: 1190, y: 360, label: '松木弓' },
-  { id: 'heart-spring', kind: 'heart', x: 1880, y: 330, label: '心之露' },
-  { id: 'stamina-orb', kind: 'stamina', x: 1680, y: 900, label: '风之种' },
-  { id: 'cloth-glider', kind: 'glider', x: 2050, y: 1180, label: '布翼' },
+  {
+    id: 'old-sword',
+    kind: 'sword',
+    x: 450,
+    y: 430,
+    label: '晨星短剑',
+    description: '锋刃会在挥砍时拖出金色弧光。',
+    rarity: 'rare',
+  },
+  {
+    id: 'wood-shield',
+    kind: 'shield',
+    x: 620,
+    y: 520,
+    label: '森纹圆盾',
+    description: '按住盾键正面格挡，消耗少量体力。',
+    rarity: 'common',
+  },
+  {
+    id: 'pine-bow',
+    kind: 'bow',
+    x: 1190,
+    y: 360,
+    label: '游侠木弓',
+    description: '射出穿林箭，适合拉开距离打怪。',
+    rarity: 'rare',
+  },
+  {
+    id: 'heart-spring',
+    kind: 'heart',
+    x: 1880,
+    y: 330,
+    label: '绯红心露',
+    description: '心心上限永久增加。',
+    rarity: 'epic',
+  },
+  {
+    id: 'stamina-orb',
+    kind: 'stamina',
+    x: 1680,
+    y: 900,
+    label: '翡翠风种',
+    description: '体力上限永久增加。',
+    rarity: 'epic',
+  },
+  {
+    id: 'cloth-glider',
+    kind: 'glider',
+    x: 2050,
+    y: 1180,
+    label: '风行布翼',
+    description: '按住滑翔键越过裂隙与溪谷。',
+    rarity: 'epic',
+  },
 ];
 
 export const ENEMIES: EnemyConfig[] = [
-  { id: 'camp-slime-1', x: 910, y: 620, kind: 'slime' },
-  { id: 'camp-slime-2', x: 1020, y: 720, kind: 'slime' },
-  { id: 'camp-boar-1', x: 1110, y: 610, kind: 'boar' },
-  { id: 'pine-slime-1', x: 1370, y: 410, kind: 'slime' },
-  { id: 'spring-boar-1', x: 1780, y: 430, kind: 'boar' },
-  { id: 'cave-sentinel-1', x: 2030, y: 1360, kind: 'sentinel' },
-  { id: 'cave-slime-1', x: 2150, y: 1280, kind: 'slime' },
+  { id: 'camp-slime-1', x: 910, y: 620, kind: 'slime', name: '蓝胶小怪', reward: 2 },
+  { id: 'camp-slime-2', x: 1020, y: 720, kind: 'slime', name: '蓝胶小怪', reward: 2 },
+  { id: 'camp-boar-1', x: 1110, y: 610, kind: 'boar', name: '猪面突击兵', reward: 6 },
+  { id: 'pine-slime-1', x: 1370, y: 410, kind: 'slime', name: '森胶小怪', reward: 3 },
+  { id: 'spring-boar-1', x: 1780, y: 430, kind: 'boar', name: '猪面斥候', reward: 6 },
+  { id: 'cave-sentinel-1', x: 2030, y: 1360, kind: 'sentinel', name: '古代哨兵', reward: 14 },
+  { id: 'cave-slime-1', x: 2150, y: 1280, kind: 'slime', name: '洞穴胶怪', reward: 4 },
 ];
 
 export const NPCS: NpcConfig[] = [
@@ -62,8 +116,8 @@ export const NPCS: NpcConfig[] = [
     y: 360,
     name: '岚谷长者',
     lines: [
-      '沿着东边草坡出发，先拿起那把旧剑。',
-      '心心、体力和装备都会留在你的存档里。',
+      '东边的营地亮起了怪物篝火，先拔出村口那把短剑。',
+      '真正的冒险不是空跑，要收集心露、风种和闪亮卢比。',
     ],
   },
   {
@@ -72,8 +126,8 @@ export const NPCS: NpcConfig[] = [
     y: 470,
     name: '巡路人',
     lines: [
-      '草坡营地有三只怪物。拿到剑再去会稳一点。',
-      '木盾能挡住大多数普通撞击。',
+      '猪面突击兵会冲撞，举盾能挡住正面伤害。',
+      '弓能打断胶怪靠近，远程清怪会轻松很多。',
     ],
   },
   {
@@ -82,8 +136,8 @@ export const NPCS: NpcConfig[] = [
     y: 1040,
     name: '听风的孩子',
     lines: [
-      '洞窟深处有一副布翼。按住滑翔按钮可以越过裂隙。',
-      '没有体力时，风会把你放回地面。',
+      '遗迹深处有风行布翼，拿到它之后才能越过黑色裂隙。',
+      '稀有道具会带光环，靠近时别错过。',
     ],
   },
 ];
