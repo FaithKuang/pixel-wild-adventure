@@ -1,0 +1,18 @@
+{
+  "name": "像素荒野冒险",
+  "short_name": "像素荒野",
+  "description": "一款原创像素风开放冒险小游戏。",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b1411",
+  "theme_color": "#1b3a2a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
